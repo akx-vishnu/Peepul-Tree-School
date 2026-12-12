@@ -38,11 +38,9 @@ const SEO = ({ title, description, canonical, type = 'website', image, keywords 
             <meta name="ICBM" content="10.7466, 76.6348" />
 
             {/* Performance & Appearance */}
-            <meta name="theme-color" content="#4caf50" /> {/* Primary Green */}
+            <meta name="theme-color" content="#1f4d2b" /> {/* Primary Green */}
             <link rel="preconnect" href="https://fonts.googleapis.com" />
             <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
-            <link rel="preconnect" href="https://images.unsplash.com" />
-            <link rel="dns-prefetch" href="https://images.unsplash.com" />
         </Helmet>
     );
 };

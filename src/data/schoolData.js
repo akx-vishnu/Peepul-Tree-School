@@ -169,36 +169,40 @@ export const schoolData = {
             answer: "We encourage parents to pack healthy, home-cooked snacks. We provide fresh fruits occasionally as part of our community eating time."
         }
     ],
-    gallery: [
-        { src: "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?q=80&w=2038&auto=format&fit=crop", alt: "Children playing with leaves at Peepul Tree School Palakkad" },
-        { src: "https://images.unsplash.com/photo-1508004526072-3be43a5005f6?q=80&w=1974&auto=format&fit=crop", alt: "Outdoor creative arts and painting session in nature" },
-        { src: "https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=2072&auto=format&fit=crop", alt: "Montessori classroom activities and guided learning" },
-        { src: "https://images.unsplash.com/photo-1472162072942-cd5147eb3902?q=80&w=2069&auto=format&fit=crop", alt: "Nature walk and exploration in Palakkad campus" },
-        { src: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?q=80&w=1972&auto=format&fit=crop", alt: "Sensory sand play for kindergarten students" },
-        { src: "https://images.unsplash.com/photo-1603354350317-6f7aaa5911c5?q=80&w=2070&auto=format&fit=crop", alt: "Outdoor storytelling session under the trees" }
+    admissionsYear: "2027-28",
+    google: {
+        rating: "4.5",
+        reviews: 22,
+        url: "https://www.google.com/maps/place/Peepul+Tree+PreSchool/@10.7459906,76.6562549,17z/data=!4m6!3m5!1s0x3ba86d8da20d1a1b:0xf118ba6fd7dd505d!8m2!3d10.7459906!4d76.6562549"
+    },
+    // To show a new post or reel on the site, copy its link and add one line here.
+    // "https://www.instagram.com/reel/ABC123/" -> { type: "reel", code: "ABC123" }
+    instagramPosts: [
+        { type: "reel", code: "DdwZVI1vctk", label: "In the classroom" },
+        { type: "p", code: "Cq2n8s7Pd58", label: "Summer camp" },
+        { type: "reel", code: "Dgom8oeBQ48", label: "Admissions announcement" },
+        { type: "p", code: "CYLfMsyv8ns", label: "Group photo under the tree" },
+        { type: "p", code: "DdvwP4dj6cJ", label: "Dress-up day" },
+        { type: "p", code: "Be5K_ANhOb7", label: "Sports day" }
     ],
     floraFauna: [
         {
             name: "Tulsi (Holy Basil)",
-            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tulsi_or_Tulasi_Holy_basil.jpg?width=600",
             description: "The Queen of Herbs, revered for its medicinal properties and spiritual significance.",
             fact: "It is considered an earthly manifestation of the goddess Tulsi/Vrinda."
         },
         {
             name: "Peepal Tree (Ficus religiosa)",
-            image: "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?q=80&w=2074&auto=format&fit=crop",
             description: "A sacred fig tree that provides shade and releases oxygen even at night.",
             fact: "It is known as the 'Bodhi Tree' under which Buddha attained enlightenment."
         },
         {
             name: "Indian Palm Squirrel",
-            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Palm_Squirrel.jpg?width=600",
             description: "The three-striped busybody of the campus, often seen darting across trees.",
             fact: "Legend says the stripes were formed by Lord Rama's affectionate stroke."
         },
         {
             name: "Red Hibiscus (Chembarathi)",
-            image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hibiscus_India_Kerala.jpg?width=600",
             description: "A common, vibrant red flower found in almost every Kerala household.",
             fact: "The flower is edible and leaves are traditionally used as a natural shampoo!"
         }

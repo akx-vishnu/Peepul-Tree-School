@@ -1,21 +1,14 @@
 # Peepul Tree School Website
 
-A modern, nature-themed website for Peepul Tree School built with React, Vite, and Tailwind CSS. Features include smooth animations, a dynamic gallery, testimonials, and a daily activity timeline. Integrated with Google Sheets for admissions inquiries and Google Maps for location, offering a seamless user experience for parents.
+Website for Peepul Tree School built with React, Vite, and plain CSS (Tailwind base reset). Integrated with Google Sheets for admissions inquiries and Google Maps for location, offering a seamless user experience for parents.
 
 ## Features
 
-*   **Responsive Design:** Optimized for all devices using Tailwind CSS.
-*   **Smooth Animations:** Powered by `framer-motion` for a polished feel.
-*   **Components:**
-    *   **Hero Section:** Dynamic typing effect and engaging visuals.
-    *   **Programs:** Detailed breakdown of age-appropriate learning levels.
-    *   **Gallery:** Lightbox gallery showcasing school life.
-    *   **Testimonials:** Parent stories and reviews.
-    *   **FAQ:** Accordion-style frequently asked questions.
-    *   **Timeline:** Vertical "A Day at Peepul Tree" visualization.
-    *   **Contact Form:** Redirects inquiries to WhatsApp with a pre-filled message.
-    *   **Google Map:** Embedded location map.
-*   **Performance:** Lazy loading for heavy assets and components.
+*   **Responsive Design:** Phone layout with a Call / WhatsApp / Directions bar.
+*   **Instagram:** Posts and reels are embedded from `instagramPosts` in `src/data/schoolData.js`; add one line per new post.
+*   **Programs:** Tabbed view per age group; "Enquire" pre-selects the program in the form.
+*   **Contact Form:** Opens WhatsApp with a pre-filled message.
+*   **Google Map:** Embedded location map.
 *   **SEO:** Comprehensive optimization including JSON-LD structured data, dynamic meta tags, and automated sitemap generation.
 
 ## SEO Features
@@ -30,7 +23,6 @@ A modern, nature-themed website for Peepul Tree School built with React, Vite, a
 *   React
 *   Vite
 *   Tailwind CSS
-*   Framer Motion
 *   Lucide React (Icons)
 *   React Helmet Async (SEO)
 

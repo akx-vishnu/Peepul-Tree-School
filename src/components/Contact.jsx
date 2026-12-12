@@ -1,238 +1,62 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import Section from './Section';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { schoolData } from '../data/schoolData';
-import { MapPin, Phone, Mail, Instagram, Facebook } from 'lucide-react';
+import { whatsappLink } from '../utils/links';
 
-const Contact = () => {
-    const [formState, setFormState] = useState({
-        loading: false,
-        success: false,
-        error: false
-    });
+export default function Contact({ program, onProgram }) {
+    const [sent, setSent] = useState('');
+    const { contact, programs, google } = schoolData;
 
-    const [formData, setFormData] = useState({
-        "Parent Name": "",
-        "Child Name": "",
-        "Phone": "",
-        "Program": "Playgroup",
-        "Message": ""
-    });
-
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-
-    const handleSubmit = (e) => {
+    const submit = (e) => {
         e.preventDefault();
-        setFormState({ loading: true, success: false, error: false });
-
-        const { "Parent Name": parentName, "Child Name": childName, Phone: phone, Program: program, Message: message } = formData;
-
-        const whatsappMessage = `*New Admission Inquiry*\n\n` +
-            `*Parent Name:* ${parentName}\n` +
-            `*Child Name:* ${childName}\n` +
-            `*Phone:* ${phone}\n` +
-            `*Program:* ${program}\n` +
-            `*Message:* ${message || "No message provided"}`;
-
-        const phoneNumber = schoolData.contact.phone.replace(/[^\d]/g, ""); // Remove non-numeric characters for API
-        const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-
-        // Open WhatsApp in a new tab
-        window.open(whatsappURL, '_blank');
-
-        setFormState({ loading: false, success: true, error: false });
-
-        // Reset form
-        setFormData({
-            "Parent Name": "",
-            "Child Name": "",
-            "Phone": "",
-            "Program": "Playgroup",
-            "Message": ""
-        });
-
-        setTimeout(() => {
-            setFormState(prev => ({ ...prev, success: false }));
-        }, 5000);
+        const f = Object.fromEntries(new FormData(e.currentTarget));
+        const url = whatsappLink(
+            `*New Admission Inquiry*\n\n*Parent Name:* ${f.parent}\n*Child Name:* ${f.child}\n*Phone:* ${f.phone}\n` +
+            `*Program:* ${f.program}\n*Message:* ${f.message || 'No message provided'}`
+        );
+        window.open(url, '_blank', 'noopener');
+        setSent(url);
     };
 
     return (
-        <Section
-            id="contact"
-            title="Get in Touch"
-            subtitle="We'd love to hear from you. Schedule a visit or ask us anything."
-            className="bg-[var(--color-bg-cream)]"
-        >
-            <div className="grid md:grid-cols-2 gap-12">
-
-                {/* Contact Info */}
-                <div className="space-y-8">
-                    <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
-                        <h3 className="text-2xl font-bold mb-6 text-[var(--color-primary-green)]">Contact Information</h3>
-
-                        <div className="space-y-6">
-                            <a href={`tel:${schoolData.contact.phone}`} className="flex items-center gap-4 text-[var(--color-text-muted)] hover:text-[var(--color-primary-green)] transition-colors">
-                                <div className="w-12 h-12 rounded-full bg-[#f1f8e9] flex items-center justify-center text-[var(--color-primary-green)]">
-                                    <Phone size={24} />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-semibold text-gray-400">Call Us</p>
-                                    <p className="text-lg font-medium">{schoolData.contact.phone}</p>
-                                </div>
-                            </a>
-
-                            <a href={`mailto:${schoolData.contact.email}`} className="flex items-center gap-4 text-[var(--color-text-muted)] hover:text-[var(--color-primary-green)] transition-colors">
-                                <div className="w-12 h-12 rounded-full bg-[#f1f8e9] flex items-center justify-center text-[var(--color-primary-green)]">
-                                    <Mail size={24} />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-semibold text-gray-400">Email Us</p>
-                                    <p className="text-lg font-medium">{schoolData.contact.email}</p>
-                                </div>
-                            </a>
-
-                            <div className="flex items-center gap-4 text-[var(--color-text-muted)]">
-                                <div className="w-12 h-12 rounded-full bg-[#f1f8e9] flex items-center justify-center text-[var(--color-primary-green)]">
-                                    <MapPin size={24} />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-semibold text-gray-400">Visit Us</p>
-                                    <p className="text-lg font-medium max-w-xs">{schoolData.contact.address}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="mt-8 pt-8 border-t border-gray-100">
-                            <p className="font-semibold mb-4 text-[var(--color-text-dark)]">Follow our journey</p>
-                            <div className="flex gap-4">
-                                <a href={schoolData.contact.instagram} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[var(--color-text-dark)] text-white flex items-center justify-center hover:bg-[var(--color-primary-green)] transition-colors" aria-label="Instagram">
-                                    <Instagram size={20} />
-                                </a>
-                                <a href={schoolData.contact.facebook} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[var(--color-text-dark)] text-white flex items-center justify-center hover:bg-[var(--color-primary-green)] transition-colors" aria-label="Facebook">
-                                    <Facebook size={20} />
-                                </a>
-                            </div>
-                        </div>
+        <section id="contact" className="sec">
+            <div className="wrap">
+                <h2>Get in Touch</h2>
+                <p className="lead">We'd love to hear from you. Schedule a visit or ask us anything.</p>
+                <div className="contact">
+                    <form onSubmit={submit}>
+                        <label>Parent’s name<input name="parent" autoComplete="name" required /></label>
+                        <label>Child’s name<input name="child" required /></label>
+                        <label>Phone<input name="phone" type="tel" autoComplete="tel" required /></label>
+                        <label>Program
+                            <select name="program" value={program} onChange={(e) => onProgram(e.target.value)}>
+                                {programs.map((p) => <option key={p.name}>{p.name}</option>)}
+                            </select>
+                        </label>
+                        <label className="full">Message (optional)<textarea name="message" rows="3" /></label>
+                        <button className="btn btn-solid full">Send on WhatsApp</button>
+                        <p className="full hint" role="status">
+                            {sent
+                                ? <>Press send in WhatsApp to finish. Nothing opened? <a href={sent} target="_blank" rel="noopener noreferrer">Open WhatsApp</a></>
+                                : 'This opens WhatsApp with your details filled in.'}
+                        </p>
+                    </form>
+                    <div>
+                        <ul className="info">
+                            <li><Phone aria-hidden="true" /><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>
+                            <li><Mail aria-hidden="true" /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+                            <li><MapPin aria-hidden="true" /><a href={google.url} target="_blank" rel="noopener noreferrer">{contact.address}</a></li>
+                        </ul>
+                        <iframe
+                            className="map"
+                            src="https://maps.google.com/maps?q=10.7459906,76.6562549&z=16&output=embed"
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            title="Map to Peepul Tree School"
+                        />
                     </div>
                 </div>
-
-                {/* Inquiry Form */}
-                <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    className="bg-white p-8 rounded-3xl shadow-lg border border-[#e0e0e0]"
-                >
-                    <h3 className="text-2xl font-bold mb-2 text-[var(--color-primary-green)]">Admissions Inquiry</h3>
-                    <p className="text-gray-500 mb-6">Fill out the form below and we'll get back to you shortly.</p>
-
-                    <form className="space-y-4" onSubmit={handleSubmit}>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Parent's Name</label>
-                                <input
-                                    type="text"
-                                    name="Parent Name"
-                                    value={formData["Parent Name"]}
-                                    onChange={handleChange}
-                                    required
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[var(--color-primary-green)] focus:ring-2 focus:ring-[var(--color-primary-green)]/20 outline-none transition-all"
-                                    placeholder="John Doe"
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Child's Name</label>
-                                <input
-                                    type="text"
-                                    name="Child Name"
-                                    value={formData["Child Name"]}
-                                    onChange={handleChange}
-                                    required
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[var(--color-primary-green)] focus:ring-2 focus:ring-[var(--color-primary-green)]/20 outline-none transition-all"
-                                    placeholder="Jane"
-                                />
-                            </div>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
-                                <input
-                                    type="tel"
-                                    name="Phone"
-                                    value={formData["Phone"]}
-                                    onChange={handleChange}
-                                    required
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[var(--color-primary-green)] focus:ring-2 focus:ring-[var(--color-primary-green)]/20 outline-none transition-all"
-                                    placeholder="+91..."
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Program</label>
-                                <select
-                                    name="Program"
-                                    value={formData["Program"]}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[var(--color-primary-green)] focus:ring-2 focus:ring-[var(--color-primary-green)]/20 outline-none transition-all bg-white"
-                                >
-                                    <option>Playgroup</option>
-                                    <option>Nursery</option>
-                                    <option>Kindergarten</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Message</label>
-                            <textarea
-                                rows="4"
-                                name="Message"
-                                value={formData["Message"]}
-                                onChange={handleChange}
-                                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[var(--color-primary-green)] focus:ring-2 focus:ring-[var(--color-primary-green)]/20 outline-none transition-all"
-                                placeholder="Any specific questions?"
-                            ></textarea>
-                        </div>
-
-                        <button
-                            type="submit"
-                            disabled={formState.loading || formState.success}
-                            className={`w-full btn py-4 text-lg mt-2 flex items-center justify-center gap-2 ${formState.success ? 'bg-green-600' : 'btn-primary'}`}
-                        >
-                            {formState.loading ? (
-                                <span className="inline-block w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                            ) : formState.success ? (
-                                <span>Sent Successfully!</span>
-                            ) : (
-                                "Send Inquiry"
-                            )}
-                        </button>
-                    </form>
-                </motion.div>
-
             </div>
-            {/* Google Map */}
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="mt-12 rounded-3xl overflow-hidden shadow-lg border border-gray-100 h-[400px] w-full"
-            >
-                <iframe
-                    src="https://maps.google.com/maps?q=Peepul+Tree+PreSchool+Palakkad&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen=""
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Peepul Tree School Location"
-                ></iframe>
-            </motion.div>
-        </Section>
+        </section>
     );
-};
-
-export default Contact;
+}

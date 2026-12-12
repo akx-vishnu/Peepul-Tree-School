@@ -1,70 +1,49 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import useReveal from './utils/useReveal';
+import Ticker from './components/Ticker';
 import SEO from './components/SEO';
 import StructuredData from './components/StructuredData';
 import { schoolData } from './data/schoolData';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Life from './components/Life';
 import About from './components/About';
+import Programs from './components/Programs';
+import Day from './components/Day';
+import Campus from './components/Campus';
+import Voices from './components/Voices';
+import FAQ from './components/FAQ';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
-import BackToTop from './components/BackToTop';
-import Preloader from './components/Preloader';
-import './index.css';
+import QuickBar from './components/QuickBar';
 
-// Lazy load heavy components
-const Programs = lazy(() => import('./components/Programs'));
-const Campus = lazy(() => import('./components/Campus'));
-const FloraFauna = lazy(() => import('./components/FloraFauna'));
-const Contact = lazy(() => import('./components/Contact'));
-const Gallery = lazy(() => import('./components/Gallery'));
-const Testimonials = lazy(() => import('./components/Testimonials'));
-const FAQ = lazy(() => import('./components/FAQ'));
-const Timeline = lazy(() => import('./components/Timeline'));
-
-function App() {
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        // Simulate loading time
-        const timer = setTimeout(() => {
-            setLoading(false);
-        }, 2000);
-        return () => clearTimeout(timer);
-    }, []);
+export default function App() {
+    const [program, setProgram] = useState(schoolData.programs[0].name);
+    useReveal();
 
     return (
-        <div className="min-h-screen bg-[var(--color-bg-cream)] overflow-hidden">
-            <AnimatePresence>
-                {loading && <Preloader />}
-            </AnimatePresence>
-
-            {!loading && (
-                <>
-                    <SEO
-                        title="Home"
-                        description={schoolData.hero.subTagline}
-                        keywords="Peepul Tree School, Palakkad, Kindergarten, Nature School, CBSE, Admissions, Playgroup"
-                    />
-                    <StructuredData />
-                    <Navbar />
-                    <Hero />
-                    <About />
-                    <Suspense fallback={<div className="h-screen flex items-center justify-center">Loading...</div>}>
-                        <Programs />
-                        <Timeline />
-                        <Campus />
-                        <FloraFauna />
-                        <Gallery />
-                        <Testimonials />
-                        <FAQ />
-                        <Contact />
-                    </Suspense>
-                    <Footer />
-                    <BackToTop />
-                </>
-            )}
-        </div>
+        <>
+            <SEO
+                title="Home"
+                description={schoolData.hero.subTagline}
+                keywords="Peepul Tree School, Palakkad, Kindergarten, Nature School, CBSE, Admissions, Playgroup"
+            />
+            <StructuredData />
+            <Navbar />
+            <main>
+                <Hero />
+                <Ticker />
+                <Life />
+                <About />
+                <Programs onEnquire={setProgram} />
+                <Day />
+                <Campus />
+                <Voices />
+                <FAQ />
+                <Contact program={program} onProgram={setProgram} />
+            </main>
+            <Footer />
+            <QuickBar />
+        </>
     );
 }
-
-export default App;

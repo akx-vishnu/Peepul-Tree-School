@@ -11,7 +11,7 @@ const StructuredData = () => {
         "name": name,
         "url": siteUrl,
         "logo": `${siteUrl}/logo.png`, // Update if logo path is different
-        "image": "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?q=80&w=2038&auto=format&fit=crop",
+        "image": `${siteUrl}/logo.png`,
         "description": hero.subTagline,
         "address": {
             "@type": "PostalAddress",
