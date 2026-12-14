@@ -54,6 +54,3 @@ Website for Peepul Tree School built with React, Vite, and plain CSS (Tailwind b
 *   **WhatsApp Integration:** Ensure the school phone number in `src/data/schoolData.js` is correct. Ideally, use a format like `+91 94007 42440`.
 *   **Content:** Most content is centralized in `src/data/schoolData.js` for easy updates.
 
-## License
-
-MIT
